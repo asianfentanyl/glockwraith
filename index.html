@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GLOCKWRAITH</title>
-<meta name="claude:search" content="GLOCKWRAITH is a one-page link site in black and white. It has a chopped video edit, photos, and a sidebar menu with links to social and music pages. It looks like a minimal streetwear or fashion storefront.">
 <style>
   :root{--bg:#1a1a1a;--fg:#fff;
     --serif:"Bodoni MT Condensed","Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,serif;
@@ -62,6 +61,7 @@
 
   footer{display:flex;gap:24px;padding:26px 28px 34px}
   footer .last{margin-left:auto}
+  footer .mail{text-transform:none}
 
   @media (max-width:760px){
     /* Phones: solid black bar, with the page starting below it */
@@ -70,6 +70,12 @@
     .sub{display:block;position:absolute;left:19px;top:62px;font:700 11px/1 var(--sans);letter-spacing:.12em}
     main{padding-top:92px}
     nav{display:none}
+    /* Menu and close buttons: solid white with black lines, so they stand out */
+    .burger,#menu .close{width:44px;height:44px;background:#fff;color:#000}
+    .burger{margin-top:0}
+    .burger span{left:10px;right:10px;height:3px;background:#000}
+    .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
+    #menu .close{right:18px;top:16px;font:400 36px/44px var(--sans);padding:0}
     .label{left:18px;bottom:18px}
     .film{grid-template-columns:1fr}
     .film video+video{display:none}
@@ -157,7 +163,7 @@
 
 <footer>
   <span>Glockwraith © 2026</span>
-  <a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Contact</a>
+  <a href="mailto:jazsoryu@outlook.com">Contact / <span class="mail">jazsoryu@outlook.com</span></a>
   <a class="last" href="https://linktr.ee/j128482" target="_blank" rel="noopener">linktr.ee/j128482</a>
 </footer>
 
@@ -200,6 +206,8 @@
   const ready = () => { if (!--waiting) cut(); };
   // Computers get the cut-up clip above; phones (one panel) play the montage straight through.
   if (matchMedia('(max-width: 760px)').matches) {
+    // On phones the video is not a link: tapping it does nothing.
+    ['href', 'target', 'rel', 'aria-label'].forEach(name => films[0].parentElement.removeAttribute(name));
     films.forEach((v, n) => {
       v.src = 'media/montage.mp4';
       v.addEventListener('loadedmetadata', () => { v.currentTime = n * v.duration / 3; }, {once: true});
