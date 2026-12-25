@@ -61,6 +61,10 @@
   .links .insta a{border:0;padding:6px 0}
   #menu small{font:700 12px var(--sans);opacity:.55;margin-left:8px}
 
+  /* .phone shows on phones only, .desk on computers only: on phones Pinterest and Discord sit
+     under Socials, and Remilia and the SOL wallet under Crypto. */
+  @media not all and (max-width:760px){.phone{display:none!important}}
+
   footer{display:flex;gap:24px;padding:26px 28px 34px}
   footer .last{margin-left:auto}
   footer .mail{text-transform:none}
@@ -95,6 +99,17 @@
     .label{left:18px;bottom:18px}
     .film{grid-template-columns:1fr}
     .film video+video{display:none}
+    .desk{display:none!important}
+    .wallet{border-top:1px solid rgba(255,255,255,.18)}
+    #menu .wallet{border:0}
+    .wallet summary{display:flex;justify-content:space-between;padding:11px 0;cursor:pointer;list-style:none}
+    .wallet summary::-webkit-details-marker{display:none}
+    .wallet summary::after{content:"+";font-weight:400;opacity:.55}
+    .wallet[open] summary::after{content:"\2212"}
+    /* Capitals matter in a wallet address, so never change its case. One tap selects all of it. */
+    .wallet p{text-transform:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere;padding:4px 0 14px;-webkit-user-select:all;user-select:all}
+    .wallet{scroll-margin-bottom:16px}
+    .wallet img{display:block;width:200px;height:auto;margin-bottom:16px}
     .links{grid-template-columns:1fr;gap:44px;padding:60px 18px 70px}
     footer{padding:22px 18px 30px;flex-wrap:wrap}
   }
@@ -123,15 +138,23 @@
     <li class="ig"><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
     <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
     <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter<span class="side"> @asianfentanyl</span></a></li>
+    <li class="phone"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
+    <li class="phone"><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
     <li class="head">Music</li>
     <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud<span class="side"> j128482</span></a></li>
     <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <small>Personal</small><span class="side"> personal</span></a></li>
     <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube<span class="side"> @glockwraith</span></a></li>
     <li class="head">Elsewhere</li>
     <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
-    <li><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
-    <li><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
-    <li><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
+    <li class="desk"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
+    <li class="desk"><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
+    <li class="desk"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
+    <li class="head">Crypto</li>
+    <li class="phone"><details class="wallet"><summary>SOL wallet</summary>
+      <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
+      <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
+    </details></li>
+    <li class="phone"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
   </ul>
 </div>
 
@@ -164,6 +187,8 @@
       </div>
       <a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
       <a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter <span>@asianfentanyl</span></a>
+      <a class="phone" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
+      <a class="phone" href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
     </section>
     <section id="music">
       <h2>Music</h2>
@@ -174,8 +199,16 @@
     <section id="elsewhere">
       <h2>Elsewhere</h2>
       <a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
-      <a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
-      <a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
+      <a class="desk" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
+      <a class="desk" href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
+      <a class="desk" href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
+    </section>
+    <section id="crypto" class="phone">
+      <h2>Crypto</h2>
+      <details class="wallet"><summary>SOL wallet</summary>
+        <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
+        <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
+      </details>
       <a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
     </section>
   </div>
@@ -194,6 +227,11 @@
   menu.querySelector('.close').onclick = () => setMenu(false);
   menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // Opening the wallet scrolls just enough to show the whole address and QR code.
+  document.querySelectorAll('.wallet').forEach(w => w.addEventListener('toggle', () => {
+    if (w.open) w.querySelector('img').decode().catch(() => {}).then(() => w.scrollIntoView({block: 'nearest', behavior: 'smooth'}));
+  }));
 
   const films = document.querySelectorAll('.film video');
   // The edit: [start second in the clip, seconds on screen, playback speed]. Edit to taste.
