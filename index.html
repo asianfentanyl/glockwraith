@@ -6,7 +6,7 @@
 <title>GLOCKWRAITH</title>
 <meta name="claude:search" content="GLOCKWRAITH is a one-page link site in black and white. It has a chopped video edit, photos, and a sidebar menu with links to social and music pages. It looks like a minimal streetwear or fashion storefront.">
 <style>
-  :root{--bg:#1a1a1a;--fg:#fff;
+  :root{--bg:#1a1a1a;--fg:#fff;--low:#141414;--high:#2b2b2b;
     --serif:"Bodoni MT Condensed","Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,serif;
     --sans:"Helvetica Neue","Nimbus Sans Narrow","Arial Narrow",Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -22,22 +22,28 @@
   .mark{font:700 clamp(40px,5vw,64px)/.9 var(--serif);letter-spacing:.01em}
   .sub{display:none}
   nav{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:28px}
-  .burger{background:none;border:0;color:#fff;width:28px;height:28px;cursor:pointer;margin-top:4px;position:relative}
-  .burger span{position:absolute;left:0;right:0;height:2px;background:#fff}
-  .burger span:nth-child(1){top:6px}.burger span:nth-child(2){top:13px}.burger span:nth-child(3){top:20px}
+  /* Menu and close buttons: solid white with black lines, so they stand out */
+  .burger,#menu .close{width:44px;height:44px;background:#fff;color:#000;border:0;padding:0;cursor:pointer}
+  .burger{position:relative}
+  .burger span{position:absolute;left:10px;right:10px;height:3px;background:#000}
+  .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
 
-  /* The sidebar: a full-screen panel with a centred column of links */
-  #menu{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow:auto;
+  /* The sidebar: a full-screen panel. It matches the list on the page: headings, small rows, thin lines */
+  #menu{position:fixed;inset:0;z-index:20;background:linear-gradient(var(--low),var(--high));display:flex;flex-direction:column;overflow:auto;
     padding:96px 28px 40px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   #menu.open{visibility:visible;opacity:1}
-  #menu .mark{position:absolute;left:28px;top:22px;font-size:26px;line-height:1}
-  #menu .close{position:absolute;right:28px;top:20px;width:28px;height:28px;background:none;border:0;color:#fff;font:200 40px/28px var(--sans);cursor:pointer}
-  #menu ul{list-style:none;margin:auto;min-width:260px}
-  #menu ul ul{margin:0}
-  #menu li.gap{margin-top:48px}
-  #menu a{display:block;font-size:30px;line-height:1.15;padding:4px 0}
-  #menu a:hover{opacity:.55}
-  #menu .head,#menu .group,#menu .side{display:none}
+  #menu .mark{position:absolute;left:28px;top:22px;padding:4px 0;font-size:26px;line-height:1}
+  #menu .close{position:absolute;right:28px;top:22px;font:400 36px/44px var(--sans)}
+  #menu ul{list-style:none;margin:0 auto;width:100%;max-width:440px}
+  #menu li{border-top:1px solid rgba(255,255,255,.18)}
+  #menu li.head{border:0;font:700 30px/1 var(--serif);padding:24px 0 12px}
+  #menu li.head:first-child{padding-top:0}
+  #menu li.group{padding:11px 0 3px;color:rgba(255,255,255,.55)}
+  #menu li.ig{border:0}
+  #menu li a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0}
+  #menu li a:hover{opacity:.55}
+  #menu li a *{pointer-events:none}
+  #menu span.side{opacity:.55;text-transform:none;font-weight:400}
 
   .pair{display:grid;grid-template-columns:1fr 1fr}
   .tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#000}
@@ -49,7 +55,8 @@
   .film video{width:100%;height:100%;min-height:0;object-fit:cover;filter:grayscale(1) brightness(1.55) contrast(1.12);display:block}
   .film .label{z-index:2}
 
-  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:90px 28px 110px}
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:90px 28px 110px;
+    background:linear-gradient(var(--low),var(--high))}
   .links h2{font:700 clamp(30px,3.4vw,44px)/1 var(--serif);margin-bottom:22px;scroll-margin-top:110px}
   .links section{scroll-margin-top:110px}
   .links a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
@@ -59,14 +66,28 @@
   .insta{border-top:1px solid rgba(255,255,255,.18);padding:11px 0 8px}
   .insta h3{font:700 13px/1.2 var(--sans);margin-bottom:6px;opacity:.55}
   .links .insta a{border:0;padding:6px 0}
-  #menu small{font:700 12px var(--sans);opacity:.55;margin-left:8px}
 
-  /* .phone shows on phones only, .desk on computers only: on phones Pinterest, Discord and
-     Steam sit under Socials, Remilia and the two wallets under Crypto, and Elsewhere is gone. */
-  @media not all and (max-width:760px){.phone{display:none!important}}
+  /* The arrow that opens and closes a section. The whole heading row can be tapped. */
+  #menu .head,.links h2{position:relative}
+  .fold{position:absolute;inset:-6px 0 0;width:100%;background:none;border:0;cursor:pointer}
+  #menu .head:not(:first-child) .fold{top:18px}
+  .fold::after{content:"";position:absolute;right:4px;top:19px;width:11px;height:11px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg)}
+  .fold[aria-expanded="false"]::after{top:12px;transform:rotate(225deg)}
+  .links .fold::after{top:calc(50% + 1px)}
+  .links .fold[aria-expanded="false"]::after{top:calc(50% - 6px)}
+  .shut{display:none!important}
+  .wallet{border-top:1px solid rgba(255,255,255,.18)}
+  #menu .wallet{border:0}
+  .wallet summary{display:flex;justify-content:space-between;padding:11px 0;cursor:pointer;list-style:none}
+  .wallet summary::-webkit-details-marker{display:none}
+  .wallet summary::after{content:"+";font-weight:400;opacity:.55}
+  .wallet[open] summary::after{content:"\2212"}
+  /* Capitals matter in a wallet address, so never change its case. One tap selects all of it. */
+  .wallet p{text-transform:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere;padding:4px 0 14px;-webkit-user-select:all;user-select:all}
+  .wallet{scroll-margin-bottom:16px}
+  .wallet img{display:block;width:200px;height:auto;margin-bottom:16px}
 
-  footer{display:flex;gap:24px;padding:26px 28px 34px}
-  footer .last{margin-left:auto}
+  footer{display:flex;gap:24px;padding:27px 28px 34px;margin-top:-1px;background:var(--high)}
   footer .mail{text-transform:none}
 
   @media (max-width:760px){
@@ -76,49 +97,15 @@
     .sub{display:block;position:absolute;left:19px;top:62px;font:700 11px/1 var(--sans);letter-spacing:.12em}
     main{padding-top:92px}
     nav{display:none}
-    /* Menu and close buttons: solid white with black lines, so they stand out */
-    .burger,#menu .close{width:44px;height:44px;background:#fff;color:#000}
-    .burger{margin-top:0}
-    .burger span{left:10px;right:10px;height:3px;background:#000}
-    .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
-    #menu .close{right:18px;top:16px;font:400 36px/44px var(--sans);padding:0}
-    /* The menu matches the list on the page: headings, small rows, thin lines */
     #menu{padding:92px 18px 24px}
     #menu .mark{left:18px;top:25px}
-    #menu ul{margin:0;min-width:0}
-    #menu li,#menu li.gap{margin:0;border-top:1px solid rgba(255,255,255,.18)}
-    #menu li.head{display:block;border:0;font:700 30px/1 var(--serif);padding:24px 0 12px}
-    #menu li.head:first-child{padding-top:0}
-    #menu li.group{display:block;font-size:13px;line-height:1.2;padding:11px 0 3px;color:rgba(255,255,255,.55)}
-    #menu li.ig{border:0}
-    #menu li a{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;line-height:1.2;padding:11px 0}
-    #menu li a *{pointer-events:none}
-    #menu small{display:none}
-    #menu .side{display:block}
-    #menu span.side{opacity:.55;text-transform:none;font-weight:400}
+    #menu .close{right:18px;top:16px}
+    #menu ul{max-width:none}
     .label{left:18px;bottom:18px}
     .film{grid-template-columns:1fr}
     .film video+video{display:none}
-    .desk{display:none!important}
-    /* The arrow that opens and closes a section. The whole heading row can be tapped. */
-    #menu .head,.links h2{position:relative}
-    .fold{position:absolute;inset:-6px 0 0;width:100%;background:none;border:0;cursor:pointer}
-    #menu .head:not(:first-child) .fold{top:18px}
-    .fold::after{content:"";position:absolute;right:4px;top:19px;width:11px;height:11px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg)}
-    .fold[aria-expanded="false"]::after{top:12px;transform:rotate(225deg)}
-    .shut{display:none!important}
-    .wallet{border-top:1px solid rgba(255,255,255,.18)}
-    #menu .wallet{border:0}
-    .wallet summary{display:flex;justify-content:space-between;padding:11px 0;cursor:pointer;list-style:none}
-    .wallet summary::-webkit-details-marker{display:none}
-    .wallet summary::after{content:"+";font-weight:400;opacity:.55}
-    .wallet[open] summary::after{content:"\2212"}
-    /* Capitals matter in a wallet address, so never change its case. One tap selects all of it. */
-    .wallet p{text-transform:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere;padding:4px 0 14px;-webkit-user-select:all;user-select:all}
-    .wallet{scroll-margin-bottom:16px}
-    .wallet img{display:block;width:200px;height:auto;margin-bottom:16px}
     .links{grid-template-columns:1fr;gap:44px;padding:60px 18px 70px}
-    footer{padding:22px 18px 30px;flex-wrap:wrap}
+    footer{padding:23px 18px 30px;flex-wrap:wrap}
   }
 </style>
 </head>
@@ -130,7 +117,7 @@
   <nav aria-label="Sections">
     <a href="#socials">Socials</a>
     <a href="#music">Music</a>
-    <a href="https://linktr.ee/j128482" target="_blank" rel="noopener">Linktree</a>
+    <a href="#crypto">Crypto</a>
   </nav>
   <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
@@ -139,33 +126,27 @@
   <a class="mark" href="#top">Glockwraith</a>
   <button class="close" aria-label="Close menu">&#215;</button>
   <ul>
-    <li class="head">Socials<button class="fold phone" aria-label="Show or hide socials" aria-expanded="true"></button></li>
+    <li class="head">Socials<button class="fold" aria-label="Show or hide socials" aria-expanded="true"></button></li>
     <li class="group">Instagram</li>
-    <li class="ig"><a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
-    <li class="ig"><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
-    <li class="desk"><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
+    <li class="ig"><a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith<svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
+    <li class="ig"><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl<svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
     <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter<span class="side"> @asianfentanyl</span></a></li>
-    <li class="phone"><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
-    <li class="phone"><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
-    <li class="phone"><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
-    <li class="phone"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
-    <li class="head">Music<button class="fold phone" aria-label="Show or hide music" aria-expanded="true"></button></li>
-    <li class="phone"><a href="https://instagram.com/st4rn9ne" target="_blank" rel="noopener">Events<span class="side"> starnine</span></a></li>
-    <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud<span class="side"> j128482</span></a></li>
-    <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <small>Personal</small><span class="side"> personal</span></a></li>
+    <li><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
+    <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
+    <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
+    <li><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
+    <li class="head">Music<button class="fold" aria-label="Show or hide music" aria-expanded="true"></button></li>
+    <li><a href="https://instagram.com/st4rn9ne" target="_blank" rel="noopener">Events<span class="side"> starnine</span></a></li>
+    <li><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud<span class="side"> j128482</span></a></li>
+    <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify<span class="side"> personal</span></a></li>
     <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube<span class="side"> @glockwraith</span></a></li>
-    <li class="head desk">Elsewhere</li>
-    <li class="desk"><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
-    <li class="desk"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
-    <li class="desk"><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
-    <li class="desk"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
-    <li class="head">Crypto<button class="fold phone" aria-label="Show or hide crypto" aria-expanded="true"></button></li>
-    <li class="phone"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
-    <li class="phone"><details class="wallet"><summary>SOL wallet</summary>
+    <li class="head">Crypto<button class="fold" aria-label="Show or hide crypto" aria-expanded="true"></button></li>
+    <li><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
+    <li><details class="wallet"><summary>SOL wallet</summary>
       <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
       <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
     </details></li>
-    <li class="phone"><details class="wallet"><summary>Bitcoin wallet</summary>
+    <li><details class="wallet"><summary>Bitcoin wallet</summary>
       <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
       <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
     </details></li>
@@ -184,44 +165,36 @@
     </a>
   </div>
 
-  <a class="film" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener" aria-label="Open TikTok, @asianfentanyl">
+  <div class="film">
     <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto"></video>
     <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <span class="label">TikTok / @asianfentanyl</span>
-  </a>
+  </div>
 
   <div class="links">
     <section id="socials">
-      <h2>Socials<button class="fold phone" aria-label="Show or hide socials" aria-expanded="true"></button></h2>
+      <h2>Socials<button class="fold" aria-label="Show or hide socials" aria-expanded="true"></button></h2>
       <div class="insta">
         <h3>Instagram</h3>
         <a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <svg aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" style="display:inline-block;vertical-align:baseline" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a>
         <a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <svg aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" style="display:inline-block;vertical-align:baseline" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a>
       </div>
-      <a class="desk" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
       <a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter <span>@asianfentanyl</span></a>
-      <a class="phone" href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
-      <a class="phone" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
-      <a class="phone" href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
-      <a class="phone" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
+      <a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
+      <a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
+      <a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
+      <a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
     </section>
     <section id="music">
-      <h2>Music<button class="fold phone" aria-label="Show or hide music" aria-expanded="true"></button></h2>
-      <a class="phone" href="https://instagram.com/st4rn9ne" target="_blank" rel="noopener">Events <span>starnine</span></a>
+      <h2>Music<button class="fold" aria-label="Show or hide music" aria-expanded="true"></button></h2>
+      <a href="https://instagram.com/st4rn9ne" target="_blank" rel="noopener">Events <span>starnine</span></a>
       <a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud <span>j128482</span></a>
       <a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <span>personal</span></a>
       <a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube <span>@glockwraith</span></a>
     </section>
-    <section id="elsewhere" class="desk">
-      <h2>Elsewhere</h2>
-      <a class="desk" href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
-      <a class="desk" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
-      <a class="desk" href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
-      <a class="desk" href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
-    </section>
-    <section id="crypto" class="phone">
-      <h2>Crypto<button class="fold phone" aria-label="Show or hide crypto" aria-expanded="true"></button></h2>
+    <section id="crypto">
+      <h2>Crypto<button class="fold" aria-label="Show or hide crypto" aria-expanded="true"></button></h2>
       <a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
       <details class="wallet"><summary>SOL wallet</summary>
         <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
@@ -238,7 +211,6 @@
 <footer>
   <span>Glockwraith © 2026</span>
   <a href="mailto:jazsoryu@outlook.com">Contact / <span class="mail">jazsoryu@outlook.com</span></a>
-  <a class="last desk" href="https://linktr.ee/j128482" target="_blank" rel="noopener">linktr.ee/j128482</a>
 </footer>
 
 <script>
@@ -293,8 +265,6 @@
   const ready = () => { if (!--waiting) cut(); };
   // Computers get the cut-up clip above; phones (one panel) play the montage straight through.
   if (matchMedia('(max-width: 760px)').matches) {
-    // On phones the video is not a link: tapping it does nothing.
-    ['href', 'target', 'rel', 'aria-label'].forEach(name => films[0].parentElement.removeAttribute(name));
     films.forEach((v, n) => {
       v.src = 'media/montage.mp4';
       v.addEventListener('loadedmetadata', () => { v.currentTime = n * v.duration / 3; }, {once: true});
