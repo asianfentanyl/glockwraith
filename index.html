@@ -18,6 +18,7 @@
   header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;
     padding:22px 28px;pointer-events:none;text-shadow:0 0 12px rgba(0,0,0,.45)}
   header a,header button{pointer-events:auto}
+  header::before{content:"";position:absolute;inset:0 0 -32px 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 25%,transparent)}
   .mark{font:700 clamp(40px,5vw,64px)/.9 var(--serif);letter-spacing:.01em}
   nav{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:28px}
   .burger{background:none;border:0;color:#fff;width:28px;height:28px;cursor:pointer;margin-top:4px;position:relative}
@@ -93,8 +94,8 @@
     <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok</a></li>
     <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter</a></li>
     <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud</a></li>
-    <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube</a></li>
     <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <small>Personal</small></a></li>
+    <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube</a></li>
     <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam</a></li>
     <li><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest</a></li>
     <li><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord</a></li>
@@ -135,8 +136,8 @@
     <section id="music">
       <h2>Music</h2>
       <a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud <span>j128482</span></a>
-      <a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube <span>@glockwraith</span></a>
       <a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <span>personal</span></a>
+      <a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube <span>@glockwraith</span></a>
     </section>
     <section id="elsewhere">
       <h2>Elsewhere</h2>
