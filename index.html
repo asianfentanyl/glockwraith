@@ -193,7 +193,7 @@
   </div>
 
   <div class="film">
-    <div class="panel live"><video class="on" src="media/film.mp4" autoplay muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video><video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
+    <div class="panel live"><video class="on" src="media/film-v16.mp4" autoplay muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video><video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
     <div class="panel" aria-hidden="true"><video class="on" muted playsinline disablepictureinpicture disableremoteplayback></video><video muted playsinline disablepictureinpicture disableremoteplayback></video></div>
     <div class="panel" aria-hidden="true"><video class="on" muted playsinline disablepictureinpicture disableremoteplayback></video><video muted playsinline disablepictureinpicture disableremoteplayback></video></div>
     <img class="label" src="media/words.png" width="547" height="141" alt="">
@@ -288,9 +288,9 @@
 
   // The video. Every panel plays the clips of the montage in its own random order.
   // The first panel (the only one on phones) always starts with the opening clip.
-  const montage = 'media/film.mp4';
+  const montage = 'media/film-v16.mp4';
   // The frame each clip starts on, in order (30 a second); the last number is the end. Update when the montage is re-cut.
-  const starts = [0, 57, 99, 135, 171, 241, 277, 313, 349, 385, 421, 478, 514, 619, 739, 775, 865, 901, 937, 973, 1108, 1150, 1210, 1246, 1351, 1405, 1474, 1570, 1615, 1651, 1687].map(f => f / 30);
+  const starts = [0, 57, 99, 135, 171, 241, 277, 313, 349, 385, 421, 478, 514, 619, 739, 775, 865, 901, 937, 973, 1108, 1150, 1210, 1246, 1351, 1405, 1474, 1570, 1615, 1651, 1687, 1738, 1795, 1831].map(f => f / 30);
   // Clips from least to most recently shown. Picking from the older half means a clip can't come back soon,
   // or show in two panels at once.
   const order = starts.slice(2).map((_, i) => i + 1).sort(() => Math.random() - .5).concat(0);
