@@ -37,6 +37,7 @@
   #menu li.gap{margin-top:48px}
   #menu a{display:block;font-size:30px;line-height:1.15;padding:4px 0}
   #menu a:hover{opacity:.55}
+  #menu .head,#menu .group,#menu .side{display:none}
 
   .pair{display:grid;grid-template-columns:1fr 1fr}
   .tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#000}
@@ -77,6 +78,20 @@
     .burger span{left:10px;right:10px;height:3px;background:#000}
     .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
     #menu .close{right:18px;top:16px;font:400 36px/44px var(--sans);padding:0}
+    /* The menu matches the list on the page: headings, small rows, thin lines */
+    #menu{padding:92px 18px 24px}
+    #menu .mark{left:18px;top:25px}
+    #menu ul{margin:0;min-width:0}
+    #menu li,#menu li.gap{margin:0;border-top:1px solid rgba(255,255,255,.18)}
+    #menu li.head{display:block;border:0;font:700 30px/1 var(--serif);padding:24px 0 12px}
+    #menu li.head:first-child{padding-top:0}
+    #menu li.group{display:block;font-size:13px;line-height:1.2;padding:11px 0 3px;color:rgba(255,255,255,.55)}
+    #menu li.ig{border:0}
+    #menu li a{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;line-height:1.2;padding:11px 0}
+    #menu li a *{pointer-events:none}
+    #menu small{display:none}
+    #menu .side{display:block}
+    #menu span.side{opacity:.55;text-transform:none;font-weight:400}
     .label{left:18px;bottom:18px}
     .film{grid-template-columns:1fr}
     .film video+video{display:none}
@@ -102,17 +117,21 @@
   <a class="mark" href="#top">Glockwraith</a>
   <button class="close" aria-label="Close menu">&#215;</button>
   <ul>
-    <li><a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <small>Instagram</small></a></li>
-    <li><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <small>Instagram</small></a></li>
-    <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok</a></li>
-    <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter</a></li>
-    <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud</a></li>
-    <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <small>Personal</small></a></li>
-    <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube</a></li>
-    <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam</a></li>
-    <li><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest</a></li>
-    <li><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord</a></li>
-    <li><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia</a></li>
+    <li class="head">Socials</li>
+    <li class="group">Instagram</li>
+    <li class="ig"><a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
+    <li class="ig"><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
+    <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
+    <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter<span class="side"> @asianfentanyl</span></a></li>
+    <li class="head">Music</li>
+    <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud<span class="side"> j128482</span></a></li>
+    <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <small>Personal</small><span class="side"> personal</span></a></li>
+    <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube<span class="side"> @glockwraith</span></a></li>
+    <li class="head">Elsewhere</li>
+    <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
+    <li><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
+    <li><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
+    <li><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
   </ul>
 </div>
 
