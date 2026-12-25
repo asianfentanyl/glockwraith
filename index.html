@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLOCKWRAITH</title>
+<meta name="claude:search" content="GLOCKWRAITH is a one-page link site in black and white. It has a chopped video edit, photos, and a sidebar menu with links to social and music pages. It looks like a minimal streetwear or fashion storefront.">
+<style>
+  :root{--bg:#1a1a1a;--fg:#fff;
+    --serif:"Bodoni MT Condensed","Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,serif;
+    --sans:"Helvetica Neue","Nimbus Sans Narrow","Arial Narrow",Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:700 13px/1.2 var(--sans);text-transform:uppercase}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;
+    padding:22px 28px;pointer-events:none;text-shadow:0 0 12px rgba(0,0,0,.45)}
+  header a,header button{pointer-events:auto}
+  .mark{font:700 clamp(40px,5vw,64px)/.9 var(--serif);letter-spacing:.01em}
+  nav{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:28px}
+  .burger{background:none;border:0;color:#fff;width:28px;height:28px;cursor:pointer;margin-top:4px;position:relative}
+  .burger span{position:absolute;left:0;right:0;height:2px;background:#fff}
+  .burger span:nth-child(1){top:6px}.burger span:nth-child(2){top:13px}.burger span:nth-child(3){top:20px}
+
+  /* The sidebar: a full-screen panel with a centred column of links */
+  #menu{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow:auto;
+    padding:96px 28px 40px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+  #menu.open{visibility:visible;opacity:1}
+  #menu .mark{position:absolute;left:28px;top:22px;font-size:26px;line-height:1}
+  #menu .close{position:absolute;right:28px;top:20px;width:28px;height:28px;background:none;border:0;color:#fff;font:200 40px/28px var(--sans);cursor:pointer}
+  #menu ul{list-style:none;margin:auto;min-width:260px}
+  #menu ul ul{margin:0}
+  #menu li.gap{margin-top:48px}
+  #menu a{display:block;font-size:30px;line-height:1.15;padding:4px 0}
+  #menu a:hover{opacity:.55}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr}
+  .tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#000}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:transform .6s ease}
+  .tile:hover img{transform:scale(1.025)}
+  .label{position:absolute;left:28px;bottom:26px;text-shadow:0 0 10px rgba(0,0,0,.8)}
+
+  .film{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:repeat(3,1fr);background:#000;overflow:hidden}
+  .film video{width:100%;height:100%;min-height:0;object-fit:cover;filter:grayscale(1) brightness(1.55) contrast(1.12);display:block}
+  .film .label{z-index:2}
+
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:90px 28px 110px}
+  .links h2{font:700 clamp(30px,3.4vw,44px)/1 var(--serif);margin-bottom:22px;scroll-margin-top:110px}
+  .links section{scroll-margin-top:110px}
+  .links a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
+  .links a span{opacity:.55;text-transform:none;font-weight:400;text-align:right;overflow-wrap:anywhere}
+  .links a:hover span{opacity:1}
+
+  .insta{border-top:1px solid rgba(255,255,255,.18);padding:11px 0 8px}
+  .insta h3{font:700 13px/1.2 var(--sans);margin-bottom:6px;opacity:.55}
+  .links .insta a{border:0;padding:6px 0}
+  #menu small{font:700 12px var(--sans);opacity:.55;margin-left:8px}
+
+  footer{display:flex;gap:24px;padding:26px 28px 34px}
+  footer .last{margin-left:auto}
+
+  @media (max-width:760px){
+    header{padding:18px}
+    nav{display:none}
+    .label{left:18px;bottom:18px}
+    .film{grid-template-columns:1fr}
+    .film video+video{display:none}
+    .links{grid-template-columns:1fr;gap:44px;padding:60px 18px 70px}
+    footer{padding:22px 18px 30px;flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#top">Glockwraith</a>
+  <nav aria-label="Sections">
+    <a href="#socials">Socials</a>
+    <a href="#music">Music</a>
+    <a href="https://linktr.ee/j128482" target="_blank" rel="noopener">Linktree</a>
+  </nav>
+  <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div id="menu">
+  <a class="mark" href="#top">Glockwraith</a>
+  <button class="close" aria-label="Close menu">&#215;</button>
+  <ul>
+    <li><a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <small>Instagram</small></a></li>
+    <li><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <small>Instagram</small></a></li>
+    <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter</a></li>
+    <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud</a></li>
+    <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam</a></li>
+    <li><a href="https://pin.it/4mMf21Erb" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord</a></li>
+  </ul>
+</div>
+
+<main id="top">
+  <div class="pair">
+    <a class="tile" href="https://instagram.com/glockwraith" target="_blank" rel="noopener">
+      <img src="media/walk.jpg" alt="Black-and-white silhouette walking past a corrugated wall">
+      <span class="label">Instagram / @glockwraith</span>
+    </a>
+    <a class="tile" href="https://soundcloud.com/j128482" target="_blank" rel="noopener">
+      <img src="media/hands.jpg" alt="Ringed hands on a DJ controller">
+      <span class="label">SoundCloud</span>
+    </a>
+  </div>
+
+  <a class="film" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener" aria-label="Open TikTok, @asianfentanyl">
+    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <span class="label">TikTok / @asianfentanyl</span>
+  </a>
+
+  <div class="links">
+    <section id="socials">
+      <h2>Socials</h2>
+      <div class="insta">
+        <h3>Instagram</h3>
+        <a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <span aria-hidden="true">&#8599;</span></a>
+        <a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
+      <a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter <span>@asianfentanyl</span></a>
+    </section>
+    <section id="music">
+      <h2>Music</h2>
+      <a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud <span>j128482</span></a>
+      <a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube <span>@glockwraith</span></a>
+    </section>
+    <section id="elsewhere">
+      <h2>Elsewhere</h2>
+      <a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>j128482</span></a>
+      <a href="https://pin.it/4mMf21Erb" target="_blank" rel="noopener">Pinterest <span>pin.it</span></a>
+      <a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>invite</span></a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>Glockwraith © 2026</span>
+  <a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Contact</a>
+  <a class="last" href="https://linktr.ee/j128482" target="_blank" rel="noopener">linktr.ee/j128482</a>
+</footer>
+
+<script>
+  const menu = document.getElementById('menu'), burger = document.querySelector('.burger');
+  const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.onclick = () => setMenu(true);
+  menu.querySelector('.close').onclick = () => setMenu(false);
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  const films = document.querySelectorAll('.film video');
+  // The edit: [start second in the clip, seconds on screen, playback speed]. Edit to taste.
+  // Quick half-second cuts, then a longer slow or fast shot.
+  const cuts = [
+    [0,.5,1], [15,.5,1], [2,.5,1], [21,.5,1],
+    [6,3,.5],
+    [13,.5,1], [1,.5,1], [16,.5,1], [11,.5,1],
+    [3,2,1.8],
+    [19,2.5,.6]
+  ];
+  // All three panels cut at the same moment, each showing a different shot.
+  let shot = 0;
+  const cut = () => {
+    films.forEach((v, n) => {
+      const [from, , speed] = cuts[(shot + n * 4) % cuts.length];
+      v.currentTime = from;
+      v.playbackRate = speed;
+      v.play().catch(() => {});
+    });
+    // The first panel (the only one on phones) sets how long the shot lasts.
+    setTimeout(cut, cuts[shot++ % cuts.length][1] * 1000);
+  };
+  // Some phones and browsers (iPhone Low Power Mode, for one) block autoplay,
+  // so start the panels on the first tap, click or key press.
+  const wake = () => films.forEach(v => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
+  ['touchend', 'click', 'keydown'].forEach(type => addEventListener(type, wake));
+  wake();
+  let waiting = films.length;
+  const ready = () => { if (!--waiting) cut(); };
+  films.forEach(v => v.readyState ? ready() : v.addEventListener('loadedmetadata', ready, {once: true}));
+</script>
+</body>
+</html>
