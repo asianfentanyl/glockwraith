@@ -116,9 +116,9 @@
   </div>
 
   <a class="film" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener" aria-label="Open TikTok, @asianfentanyl">
-    <video src="media/montage.mp4" autoplay muted loop playsinline preload="auto"></video>
-    <video src="media/montage.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <video src="media/montage.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <span class="label">TikTok / @asianfentanyl</span>
   </a>
 
@@ -164,16 +164,44 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   const films = document.querySelectorAll('.film video');
+  // The edit: [start second in the clip, seconds on screen, playback speed]. Edit to taste.
+  // Quick half-second cuts, then a longer slow or fast shot.
+  const cuts = [
+    [0,.5,1], [15,.5,1], [2,.5,1], [21,.5,1],
+    [6,3,.5],
+    [13,.5,1], [1,.5,1], [16,.5,1], [11,.5,1],
+    [3,2,1.8],
+    [19,2.5,.6]
+  ];
+  // All three panels cut at the same moment, each showing a different shot.
+  let shot = 0;
+  const cut = () => {
+    films.forEach((v, n) => {
+      const [from, , speed] = cuts[(shot + n * 4) % cuts.length];
+      v.currentTime = from;
+      v.playbackRate = speed;
+      v.play().catch(() => {});
+    });
+    // The first panel (the only one on phones) sets how long the shot lasts.
+    setTimeout(cut, cuts[shot++ % cuts.length][1] * 1000);
+  };
   // Some phones and browsers (iPhone Low Power Mode, for one) block autoplay,
   // so start the panels on the first tap, click or key press.
   const wake = () => films.forEach(v => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
   ['touchend', 'click', 'keydown'].forEach(type => addEventListener(type, wake));
   wake();
-  // The montage loops; on desktop each panel starts a third of the way further in.
-  films.forEach((v, n) => {
-    const offset = () => { v.currentTime = n * v.duration / 3; };
-    v.readyState ? offset() : v.addEventListener('loadedmetadata', offset, {once: true});
-  });
+  let waiting = films.length;
+  const ready = () => { if (!--waiting) cut(); };
+  // Computers get the cut-up clip above; phones (one panel) play the montage straight through.
+  if (matchMedia('(max-width: 760px)').matches) {
+    films.forEach((v, n) => {
+      v.src = 'media/montage.mp4';
+      v.addEventListener('loadedmetadata', () => { v.currentTime = n * v.duration / 3; }, {once: true});
+    });
+    wake();
+  } else {
+    films.forEach(v => v.readyState ? ready() : v.addEventListener('loadedmetadata', ready, {once: true}));
+  }
 </script>
 </body>
 </html>
