@@ -61,8 +61,8 @@
   .links .insta a{border:0;padding:6px 0}
   #menu small{font:700 12px var(--sans);opacity:.55;margin-left:8px}
 
-  /* .phone shows on phones only, .desk on computers only: on phones Pinterest and Discord sit
-     under Socials, and Remilia and the SOL wallet under Crypto. */
+  /* .phone shows on phones only, .desk on computers only: on phones Pinterest, Discord and
+     Steam sit under Socials, Remilia and the two wallets under Crypto, and Elsewhere is gone. */
   @media not all and (max-width:760px){.phone{display:none!important}}
 
   footer{display:flex;gap:24px;padding:26px 28px 34px}
@@ -100,6 +100,13 @@
     .film{grid-template-columns:1fr}
     .film video+video{display:none}
     .desk{display:none!important}
+    /* The arrow that opens and closes a section. The whole heading row can be tapped. */
+    #menu .head,.links h2{position:relative}
+    .fold{position:absolute;inset:-6px 0 0;width:100%;background:none;border:0;cursor:pointer}
+    #menu .head:not(:first-child) .fold{top:18px}
+    .fold::after{content:"";position:absolute;right:4px;top:19px;width:11px;height:11px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg)}
+    .fold[aria-expanded="false"]::after{top:12px;transform:rotate(225deg)}
+    .shut{display:none!important}
     .wallet{border-top:1px solid rgba(255,255,255,.18)}
     #menu .wallet{border:0}
     .wallet summary{display:flex;justify-content:space-between;padding:11px 0;cursor:pointer;list-style:none}
@@ -132,29 +139,36 @@
   <a class="mark" href="#top">Glockwraith</a>
   <button class="close" aria-label="Close menu">&#215;</button>
   <ul>
-    <li class="head">Socials</li>
+    <li class="head">Socials<button class="fold phone" aria-label="Show or hide socials" aria-expanded="true"></button></li>
     <li class="group">Instagram</li>
     <li class="ig"><a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
     <li class="ig"><a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <small>Instagram</small><svg class="side" aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a></li>
-    <li><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
+    <li class="desk"><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
     <li><a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter<span class="side"> @asianfentanyl</span></a></li>
-    <li class="phone"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
     <li class="phone"><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
-    <li class="head">Music</li>
+    <li class="phone"><a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok<span class="side"> @asianfentanyl</span></a></li>
+    <li class="phone"><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
+    <li class="phone"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
+    <li class="head">Music<button class="fold phone" aria-label="Show or hide music" aria-expanded="true"></button></li>
+    <li class="phone"><a href="https://instagram.com/st4rn9ne" target="_blank" rel="noopener">Events<span class="side"> starnine</span></a></li>
     <li class="gap"><a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud<span class="side"> j128482</span></a></li>
     <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <small>Personal</small><span class="side"> personal</span></a></li>
     <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube<span class="side"> @glockwraith</span></a></li>
-    <li class="head">Elsewhere</li>
-    <li><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
+    <li class="head desk">Elsewhere</li>
+    <li class="desk"><a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam<span class="side"> asianfentanyl</span></a></li>
     <li class="desk"><a href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest<span class="side"> forbiddenelixir</span></a></li>
     <li class="desk"><a href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord<span class="side"> asianfentanyl</span></a></li>
     <li class="desk"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
-    <li class="head">Crypto</li>
+    <li class="head">Crypto<button class="fold phone" aria-label="Show or hide crypto" aria-expanded="true"></button></li>
+    <li class="phone"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
     <li class="phone"><details class="wallet"><summary>SOL wallet</summary>
       <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
       <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
     </details></li>
-    <li class="phone"><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
+    <li class="phone"><details class="wallet"><summary>Bitcoin wallet</summary>
+      <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
+      <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
+    </details></li>
   </ul>
 </div>
 
@@ -179,37 +193,44 @@
 
   <div class="links">
     <section id="socials">
-      <h2>Socials</h2>
+      <h2>Socials<button class="fold phone" aria-label="Show or hide socials" aria-expanded="true"></button></h2>
       <div class="insta">
         <h3>Instagram</h3>
         <a href="https://instagram.com/glockwraith" target="_blank" rel="noopener">@glockwraith <svg aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" style="display:inline-block;vertical-align:baseline" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a>
         <a href="https://instagram.com/asianfentanyl" target="_blank" rel="noopener">@asianfentanyl <svg aria-hidden="true" viewBox="0 0 10 10" width=".7em" height=".7em" style="display:inline-block;vertical-align:baseline" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 8.5 8.5 1.5M2.5 1.5h6v6"/></svg></a>
       </div>
-      <a href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
+      <a class="desk" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
       <a href="https://x.com/asianfentanyl" target="_blank" rel="noopener">Twitter <span>@asianfentanyl</span></a>
-      <a class="phone" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
       <a class="phone" href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
+      <a class="phone" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener">TikTok <span>@asianfentanyl</span></a>
+      <a class="phone" href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
+      <a class="phone" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
     </section>
     <section id="music">
-      <h2>Music</h2>
+      <h2>Music<button class="fold phone" aria-label="Show or hide music" aria-expanded="true"></button></h2>
+      <a class="phone" href="https://instagram.com/st4rn9ne" target="_blank" rel="noopener">Events <span>starnine</span></a>
       <a href="https://soundcloud.com/j128482" target="_blank" rel="noopener">SoundCloud <span>j128482</span></a>
       <a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify <span>personal</span></a>
       <a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube <span>@glockwraith</span></a>
     </section>
-    <section id="elsewhere">
+    <section id="elsewhere" class="desk">
       <h2>Elsewhere</h2>
-      <a href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
+      <a class="desk" href="https://steamcommunity.com/id/j128482" target="_blank" rel="noopener">Steam <span>asianfentanyl</span></a>
       <a class="desk" href="https://uk.pinterest.com/forbiddenelixir/" target="_blank" rel="noopener">Pinterest <span>forbiddenelixir</span></a>
       <a class="desk" href="https://discord.gg/h7JHmmME" target="_blank" rel="noopener">Discord <span>asianfentanyl</span></a>
       <a class="desk" href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
     </section>
     <section id="crypto" class="phone">
-      <h2>Crypto</h2>
+      <h2>Crypto<button class="fold phone" aria-label="Show or hide crypto" aria-expanded="true"></button></h2>
+      <a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
       <details class="wallet"><summary>SOL wallet</summary>
         <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
         <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
       </details>
-      <a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
+      <details class="wallet"><summary>Bitcoin wallet</summary>
+        <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
+        <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
+      </details>
     </section>
   </div>
 </main>
@@ -227,6 +248,14 @@
   menu.querySelector('.close').onclick = () => setMenu(false);
   menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // The arrow on a heading hides or shows everything below it, up to the next heading.
+  document.querySelectorAll('.fold').forEach(b => b.onclick = () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open);
+    for (let el = b.parentElement.nextElementSibling; el && !el.classList.contains('head'); el = el.nextElementSibling)
+      el.classList.toggle('shut', !open);
+  });
 
   // Opening the wallet scrolls just enough to show the whole address and QR code.
   document.querySelectorAll('.wallet').forEach(w => w.addEventListener('toggle', () => {
