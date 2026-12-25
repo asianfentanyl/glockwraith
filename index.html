@@ -116,9 +116,9 @@
   </div>
 
   <a class="film" href="https://www.tiktok.com/@asianfentanyl" target="_blank" rel="noopener" aria-label="Open TikTok, @asianfentanyl">
-    <video src="media/cover.mp4" autoplay muted loop playsinline preload="auto"></video>
-    <video src="media/cover.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <video src="media/cover.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video src="media/montage.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <video src="media/montage.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video src="media/montage.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <span class="label">TikTok / @asianfentanyl</span>
   </a>
 
@@ -169,9 +169,9 @@
   const wake = () => films.forEach(v => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
   ['touchend', 'click', 'keydown'].forEach(type => addEventListener(type, wake));
   wake();
-  // One looping cover clip; on desktop each panel starts at a different point.
+  // The montage loops; on desktop each panel starts a third of the way further in.
   films.forEach((v, n) => {
-    const offset = () => { v.currentTime = n * 1.5; };
+    const offset = () => { v.currentTime = n * v.duration / 3; };
     v.readyState ? offset() : v.addEventListener('loadedmetadata', offset, {once: true});
   });
 </script>
