@@ -341,10 +341,10 @@
       lane = lanes[n];
       clip = upcoming();
       if (now.src) { // a phone's first clip, already loading
-        const first = now, retry = async () => { if (first === now && await load(first, clip)) first.play().catch(() => {}); };
+        const first = now, skip = () => { if (first === now) hurry = true; }; // it failed to load: go on to the next
         now.autoplay = false;
-        now.addEventListener('error', () => setTimeout(retry, 1000));
-        if (now.error) retry();
+        now.addEventListener('error', skip, {once: true});
+        if (now.error) skip();
       } else {
         while (!await load(now, clip)) await wait();
         el.classList.add('live');
@@ -379,7 +379,8 @@
       },
       step() {
         // The last picture stays up until the next clip is loaded.
-        if (busy || !ready || (now.paused && !now.ended) || (!hurry && now.currentTime < now.duration - .045)) return;
+        if (busy || !ready || (now.paused && !now.ended && !now.error)) return;
+        if (!hurry && !(now.currentTime >= now.duration - .045)) return; // also true while its length isn't known yet
         busy = true;
         hurry = false;
         next.play().then(() => {
