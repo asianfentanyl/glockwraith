@@ -41,6 +41,8 @@
   #menu li.group{padding:11px 0 3px;color:rgba(255,255,255,.55)}
   #menu li.ig{border:0}
   #menu li a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0}
+  /* Usernames sit indented under their site's name. Use the same group for any site with two accounts. */
+  #menu li.ig a{padding-left:20px}
   #menu li a:hover{opacity:.55}
   #menu li a *{pointer-events:none}
   #menu span.side{opacity:.55;text-transform:none;font-weight:400}
@@ -69,7 +71,7 @@
 
   .insta{border-top:1px solid rgba(255,255,255,.18);padding:11px 0 8px}
   .insta h3{font:700 13px/1.2 var(--sans);margin-bottom:6px;opacity:.55}
-  .links .insta a{border:0;padding:6px 0}
+  .links .insta a{border:0;padding:6px 0 6px 20px}
 
   /* The arrow that opens and closes a section. The whole heading row can be tapped. */
   #menu .head,.links h2{position:relative}
