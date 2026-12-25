@@ -193,7 +193,7 @@
   </div>
 
   <div class="film">
-    <div class="panel live"><video class="on" src="media/film-v17.mp4" autoplay muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video><video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
+    <div class="panel live"><video class="on" src="media/clips-v17/01-car-door-stare.mp4" autoplay muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video><video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
     <div class="panel" aria-hidden="true"><video class="on" muted playsinline disablepictureinpicture disableremoteplayback></video><video muted playsinline disablepictureinpicture disableremoteplayback></video></div>
     <div class="panel" aria-hidden="true"><video class="on" muted playsinline disablepictureinpicture disableremoteplayback></video><video muted playsinline disablepictureinpicture disableremoteplayback></video></div>
     <img class="label" src="media/words.png" width="547" height="141" alt="">
@@ -286,78 +286,123 @@
     };
   });
 
-  // The video. Every panel plays the clips of the montage in its own random order.
-  // The first panel (the only one on phones) always starts with the opening clip.
-  const montage = 'media/film-v17.mp4';
-  // The frame each clip starts on, in order (30 a second); the last number is the end. Update when the montage is re-cut.
-  const starts = [0, 57, 99, 135, 171, 241, 277, 313, 349, 385, 421, 478, 514, 619, 739, 775, 865, 901, 937, 973, 1108, 1150, 1210, 1246, 1351, 1405, 1474, 1570, 1615, 1651, 1687, 1738, 1795, 1855, 1960, 2030, 2113, 2187, 2277, 2337, 2397, 2457, 2546, 2621, 2666, 2765, 2884, 2944, 3042, 3150, 3186].map(f => f / 30);
-  // Clips are dealt like a shuffled deck shared by all panels: each one plays once before any comes back.
-  // When the deck runs out it is shuffled again, with the clips shown last at the bottom.
-  const mix = list => list.map(i => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  let deck = mix(starts.slice(2).map((_, i) => i + 1)), shown = [0];
-  const use = i => { deck = deck.filter(x => x !== i); shown = shown.filter(x => x !== i).concat(i); return i; };
-  const pick = () => {
-    if (!deck.length) { deck = [...mix(shown.slice(0, -15)), ...mix(shown.slice(-15))]; shown = []; }
-    return use(deck[0]);
+  // The video, as separate clips. Every panel plays them in its own random order.
+  // The first panel (the only one on phones) always starts with the first clip.
+  // Each clip: file name, and what it looks like. Clips that share a look are kept apart.
+  const clips = [
+    ['01-car-door-stare', 'night-car'],
+    ['02-car-wheel-hands', 'night-car'],
+    ['03-eye-through-fingers', 'night-car'],
+    ['04-stage-white-light-crowd', 'stage-light crowd'],
+    ['05-rifle-long-hair-brick-wall', 'guns'],
+    ['06-cigarette-dark-close-up', 'cigarette'],
+    ['07-cdj-decks-close-up', 'decks'],
+    ['08-singer-side-of-stage', 'singer'],
+    ['09-wine-bottle-in-hand', 'bottle'],
+    ['10-ak-hood-brick-wall', 'guns'],
+    ['11-sword-sheathe', 'sword'],
+    ['12-car-ring-to-lips', 'night-car'],
+    ['13-party-blurred-faces', 'party'],
+    ['14-shooting-range', 'guns'],
+    ['15-cigarette-face-from-below', 'cigarette'],
+    ['16-hood-dj-crossed-beams', 'stage-light'],
+    ['17-crowd-light-sweep', 'crowd'],
+    ['18-car-hair-over-hands', 'night-car'],
+    ['19-dj-booth-laptop', 'decks'],
+    ['20-hood-shadow-grey-wall', 'hood'],
+    ['21-sword-boot-raise', 'sword'],
+    ['22-machine-gun-firing', 'guns'],
+    ['23-car-smoke', 'night-car'],
+    ['24-party-bottle-pass', 'bottle party'],
+    ['25-decks-light-flash', 'decks'],
+    ['26-vape-cloud-hood', 'cigarette'],
+    ['27-light-fog-wash', 'stage-light'],
+    ['28-sword-point-down', 'sword'],
+    ['29-stairs-pentagram-hoodie', 'hood'],
+    ['30-crowd-hands-close', 'crowd'],
+    ['31-white-face-selfie', 'selfie'],
+    ['32-sword-draw', 'sword'],
+    ['33-star-tee-face-hidden', 'star-tee'],
+    ['34-dj-white-room-far', 'white-room hood'],
+    ['35-dj-white-room-near', 'white-room hood'],
+    ['36-crowd-dj-light-beam', 'crowd'],
+    ['37-crowd-packed-flashes', 'crowd'],
+    ['38-silhouettes-white-glow', 'stage-light'],
+    ['39-machine-gun-belt-on-mat', 'guns'],
+    ['40-cigarette-pavement', 'cigarette'],
+    ['41-laser-fan', 'laser-gig'],
+    ['42-arms-up-shadow', 'laser-gig'],
+    ['43-friends-sunglasses', 'party bottle'],
+    ['44-bmw-badge', 'bmw'],
+    ['45-cape-walkout', 'stage-light singer'],
+    ['46-speedometer', 'bmw night-car'],
+    ['47-star-tee-dj', 'star-tee decks'],
+    ['48-singer-fog-beam', 'singer crowd'],
+    ['49-street-beer', 'bottle'],
+    ['50-car-sunglasses', 'night-car'],
+  ].map(([name, look]) => ({name, look: look.split(' ')}));
+  const alike = (a, b) => clips[a].look.some(x => clips[b].look.includes(x));
+  // `left`: clips not played yet this round. `dealt`: every clip so far, newest last. `screens`: now and next, per panel.
+  let left = clips.map((_, i) => i).slice(1);
+  const dealt = [0], screens = [[], [], []];
+  const deal = n => {
+    if (!left.length) left = clips.map((_, i) => i);
+    const near = screens.flat(), recent = dealt.slice(-15), last = dealt.slice(-6);
+    const fresh = left.filter(i => !near.includes(i) && !recent.includes(i));
+    // Best: nothing alike on screen, coming up or just shown. Then: nothing alike on screen or coming up. Then: any unplayed clip.
+    const options = [
+      fresh.filter(i => ![...near, ...last].some(j => alike(i, j))),
+      fresh.filter(i => !near.some(j => alike(i, j))),
+      fresh, left
+    ].find(list => list.length);
+    // Looks with many clips left come up more often, so they don't pile up at the end of the round.
+    const weights = options.map(i => left.filter(j => alike(i, j)).length ** 2);
+    let r = Math.random() * weights.reduce((a, b) => a + b);
+    const i = options.find((_, k) => (r -= weights[k]) < 0) ?? options[0];
+    left = left.filter(x => x !== i);
+    dealt.push(i);
+    return i;
   };
-  // Every player except the opening one shares one full download, so jumping between clips is instant.
-  // It has its own address: asking for the same one twice at once can make the opening video fail to load.
-  let file, whole;
-  const getFile = () => file ||= fetch(montage + '?whole').then(r => r.ok ? r.blob() : Promise.reject())
-    .then(b => whole = URL.createObjectURL(b)).catch(() => whole = montage);
   const event = (v, type) => new Promise(done => v.addEventListener(type, done, {once: true}));
-  const seek = (v, i) => { const done = event(v, 'seeked'); v.currentTime = starts[i] + .01; return done; };
+  const load = (v, i) => {
+    const done = Promise.race([event(v, 'canplay').then(() => true), event(v, 'error').then(() => false)]);
+    v.src = `media/clips-v17/${clips[i].name}.mp4`; v.load();
+    return done;
+  };
+  // Add ?names to the address to see which clip is playing.
+  const names = new URLSearchParams(location.search).has('names');
 
   const panels = [...document.querySelectorAll('.panel')].map((el, n) => {
-    let [now, next] = el.querySelectorAll('video'), clip = 0, coming, ready = false, busy = false, begun = false, held = false;
-    const load = async (v, url) => {
-      if (v.getAttribute('src') === url) return;
-      const done = event(v, 'loadedmetadata');
-      v.src = url; v.load();
-      await done;
-    };
+    let [now, next] = el.querySelectorAll('video'), clip = 0, coming, ready = false, busy = false, begun = false;
+    const tag = names && el.appendChild(document.createElement('b'));
+    if (tag) tag.style.cssText = 'position:absolute;left:12px;top:50%;z-index:5;font:14px/1.3 monospace;color:#ff0;background:#000;padding:4px 6px';
+    const label = () => { el.dataset.clip = clips[clip].name; if (tag) tag.textContent = clips[clip].name; };
     const cue = async () => {
       ready = false;
-      coming = pick();
-      const v = next, i = coming, full = getFile();
-      // Until the full download is in, stream the next clip, so the order is random from the start.
-      const streamed = !whole && await Promise.race([
-        load(v, montage + '?next' + n).then(() => seek(v, i)).then(() => true),
-        event(v, 'error').then(() => false)
-      ]);
-      if (!streamed) {
-        await load(v, await full);
-        await seek(v, i);
+      for (;;) {
+        screens[n] = [clip];
+        coming = deal(n);
+        screens[n] = [clip, coming];
+        if (await load(next, coming)) break;
+        await new Promise(r => setTimeout(r, 1000)); // that clip failed to load: try another
       }
       ready = true;
     };
     const begin = async () => {
       begun = busy = true;
-      now.autoplay = false; // or it would start by itself later, while waiting behind the other one
+      now.autoplay = false;
       if (n) {
-        // Side panels stream at first, so they don't sit empty until the full download is in.
-        // If streaming fails, use the full download.
-        const first = now;
-        clip = pick();
-        first.addEventListener('error', async () => {
-          if (first !== now || first.src.startsWith('blob:')) return;
-          await load(first, await getFile());
-          await seek(first, clip);
-          first.play().catch(() => {});
-        });
-        await load(first, montage + '?' + n);
-        await seek(first, clip);
+        clip = deal(n);
+        screens[n] = [clip];
+        while (!await load(now, clip)) await new Promise(r => setTimeout(r, 1000));
         el.classList.add('live');
       } else {
-        // If the opening video fails to load, start it again from the full download.
-        const first = now, retry = async () => {
-          if (first !== now || first.src.startsWith('blob:')) return;
-          await load(first, await getFile());
-          first.play().catch(() => {});
-        };
-        first.addEventListener('error', retry);
+        screens[n] = [0];
+        const first = now, retry = async () => { if (first === now && await load(first, 0)) first.play().catch(() => {}); };
+        first.addEventListener('error', () => setTimeout(retry, 1000));
         if (first.error) retry();
       }
+      label();
       busy = false;
       now.play().catch(() => {});
       cue();
@@ -366,36 +411,28 @@
       shown: () => el.offsetWidth > 0,
       play() {
         if (!begun) return begin();
-        if (now.paused && !busy && !held) now.play().catch(() => {});
+        if (now.paused && !now.ended && !busy) now.play().catch(() => {});
       },
       // iPhones in Low Power Mode only play a video that a tap has started, so a tap starts the waiting one too.
       unlock() {
         if (!now.paused || busy || !ready) return;
         ready = false;
-        const v = next, i = coming;
-        v.play().then(() => { v.pause(); return seek(v, i); }).catch(() => {}).then(() => { ready = true; });
+        const v = next;
+        v.play().then(() => { v.pause(); v.currentTime = 0; }).catch(() => {}).then(() => { ready = true; });
       },
       pause() { now.pause(); },
       step() {
-        if (busy || (now.paused && !now.ended && !held) || now.currentTime < starts[clip + 1] - .045) return;
-        // Next clip not loaded yet: let the montage run on into the clip after this one,
-        // or hold the last picture if that clip has already been shown.
-        const runOn = () => { if (clip < starts.length - 2) clip = use(clip + 1); };
-        if (!ready) {
-          if (held) return;
-          if (deck.includes(clip + 1)) return runOn();
-          held = true;
-          return now.pause();
-        }
-        held = false;
+        // The last picture stays up until the next clip is loaded.
+        if (busy || !ready || (now.paused && !now.ended) || now.currentTime < now.duration - .045) return;
         busy = true;
-        now.pause();
         next.play().then(() => {
+          now.pause();
           now.classList.remove('on'); next.classList.add('on');
           [now, next] = [next, now];
           clip = coming;
+          label();
           cue();
-        }, () => { runOn(); now.play().catch(() => {}); }).then(() => { busy = false; });
+        }, () => { now.currentTime = 0; now.play().catch(() => {}); }).then(() => { busy = false; });
       }
     };
   });
