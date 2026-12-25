@@ -52,7 +52,11 @@
   .label{position:absolute;left:28px;bottom:26px;text-shadow:0 0 10px rgba(0,0,0,.8)}
 
   .film{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:repeat(3,1fr);background:#000;overflow:hidden}
-  .film video{width:100%;height:100%;min-height:0;object-fit:cover;filter:grayscale(1) brightness(1.55) contrast(1.12);display:block}
+  /* Each panel holds two players: one on screen, one behind it waiting on the next clip */
+  .panel{position:relative;z-index:0;min-height:0;opacity:0}
+  .panel.live{opacity:1}
+  .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.55) contrast(1.12);display:block}
+  .film video.on{z-index:1}
   .film .label{z-index:2}
 
   .links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:90px 28px 110px;
@@ -76,16 +80,25 @@
   .links .fold::after{top:calc(50% + 1px)}
   .links .fold[aria-expanded="false"]::after{top:calc(50% - 6px)}
   .shut{display:none!important}
-  .wallet{border-top:1px solid rgba(255,255,255,.18)}
-  #menu .wallet{border:0}
-  .wallet summary{display:flex;justify-content:space-between;padding:11px 0;cursor:pointer;list-style:none}
-  .wallet summary::-webkit-details-marker{display:none}
-  .wallet summary::after{content:"+";font-weight:400;opacity:.55}
-  .wallet[open] summary::after{content:"\2212"}
+  /* A row that opens a pop-up window looks like the link rows, with a + on the right */
+  .pop{display:flex;justify-content:space-between;width:100%;padding:11px 0;background:none;border:0;border-top:1px solid rgba(255,255,255,.18);
+    color:inherit;font:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+  .pop::after{content:"+";font-weight:400;opacity:.55}
+  #menu .pop{border:0}
+  /* The pop-up window. To add another: a <dialog id="x"> and a <button class="pop" data-pop="x">. */
+  dialog{position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;
+    padding:26px 24px 24px;border:0;background:#fff;color:#000}
+  dialog::backdrop{background:rgba(0,0,0,.78)}
+  dialog[open]{animation:pop .2s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.96)}}
+  @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+  dialog h2{font:700 30px/1 var(--serif);padding-right:44px}
+  dialog img{display:block;width:100%;height:auto;margin:18px 0 14px}
   /* Capitals matter in a wallet address, so never change its case. One tap selects all of it. */
-  .wallet p{text-transform:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere;padding:4px 0 14px;-webkit-user-select:all;user-select:all}
-  .wallet{scroll-margin-bottom:16px}
-  .wallet img{display:block;width:200px;height:auto;margin-bottom:16px}
+  dialog p{text-transform:none;font-size:14px;line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+  dialog .copy{width:100%;height:44px;margin-top:18px;background:#000;color:#fff;border:0;font:inherit;text-transform:inherit;cursor:pointer}
+  dialog .shutter{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;color:#000;border:0;padding:0;font:400 34px/44px var(--sans);cursor:pointer}
+  dialog button:focus-visible{outline:2px solid #000;outline-offset:2px}
 
   /* The arrow on the video folds away the whole grey part (links and footer), leaving only the video.
      Opening is instant and the page then scrolls to it; closing slides shut. */
@@ -114,7 +127,7 @@
     #menu ul{max-width:none}
     .label{left:18px;bottom:18px}
     .film{grid-template-columns:1fr}
-    .film video+video{display:none}
+    .panel+.panel{display:none}
     .links{grid-template-columns:1fr;gap:44px;padding:60px 18px 70px}
     footer{padding:23px 18px 30px;flex-wrap:wrap}
   }
@@ -153,14 +166,8 @@
     <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube<span class="side"> @glockwraith</span></a></li>
     <li class="head">Crypto<button class="fold" aria-label="Show or hide crypto" aria-expanded="true"></button></li>
     <li><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
-    <li><details class="wallet"><summary>SOL wallet</summary>
-      <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
-      <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
-    </details></li>
-    <li><details class="wallet"><summary>Bitcoin wallet</summary>
-      <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
-      <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
-    </details></li>
+    <li><button class="pop" data-pop="sol" aria-haspopup="dialog">SOL wallet</button></li>
+    <li><button class="pop" data-pop="btc" aria-haspopup="dialog">Bitcoin wallet</button></li>
   </ul>
 </div>
 
@@ -177,9 +184,9 @@
   </div>
 
   <div class="film">
-    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto"></video>
-    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <video src="media/tiktok.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="panel live"><video class="on" src="media/montage.mp4" autoplay muted playsinline preload="auto"></video><video muted playsinline aria-hidden="true"></video></div>
+    <div class="panel" aria-hidden="true"><video class="on" muted playsinline></video><video muted playsinline></video></div>
+    <div class="panel" aria-hidden="true"><video class="on" muted playsinline></video><video muted playsinline></video></div>
     <span class="label">TikTok / @asianfentanyl</span>
     <button class="all" aria-label="Show or hide all the links" aria-expanded="true" aria-controls="links"></button>
   </div>
@@ -211,14 +218,8 @@
     <section id="crypto">
       <h2>Crypto<button class="fold" aria-label="Show or hide crypto" aria-expanded="true"></button></h2>
       <a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
-      <details class="wallet"><summary>SOL wallet</summary>
-        <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
-        <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
-      </details>
-      <details class="wallet"><summary>Bitcoin wallet</summary>
-        <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
-        <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
-      </details>
+      <button class="pop" data-pop="sol" aria-haspopup="dialog">SOL wallet</button>
+      <button class="pop" data-pop="btc" aria-haspopup="dialog">Bitcoin wallet</button>
     </section>
   </div>
 
@@ -228,13 +229,29 @@
 </footer>
 </div></div>
 
+<dialog id="sol" aria-label="SOL wallet">
+  <h2>SOL wallet</h2>
+  <button class="shutter" aria-label="Close">&times;</button>
+  <img src="media/sol-qr.png" width="656" height="656" alt="QR code for the SOL wallet address">
+  <p>C85P21cQUBD5vu8msahvyoAYS9TJHjHnDpHkZQt9QKS2</p>
+  <button class="copy">Copy address</button>
+</dialog>
+
+<dialog id="btc" aria-label="Bitcoin wallet">
+  <h2>Bitcoin wallet</h2>
+  <button class="shutter" aria-label="Close">&times;</button>
+  <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
+  <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
+  <button class="copy">Copy address</button>
+</dialog>
+
 <script>
   const menu = document.getElementById('menu'), burger = document.querySelector('.burger');
   const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
   burger.onclick = () => setMenu(true);
   menu.querySelector('.close').onclick = () => setMenu(false);
   menu.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) setMenu(false); });
 
   // The arrow on a heading hides or shows everything below it, up to the next heading.
   document.querySelectorAll('.fold').forEach(b => b.onclick = () => {
@@ -254,50 +271,118 @@
   };
   document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setLinks(true)));
 
-  // Opening the wallet scrolls just enough to show the whole address and QR code.
-  document.querySelectorAll('.wallet').forEach(w => w.addEventListener('toggle', () => {
-    if (w.open) w.querySelector('img').decode().catch(() => {}).then(() => w.scrollIntoView({block: 'nearest', behavior: 'smooth'}));
-  }));
+  // Pop-up windows: a row opens its window; the X, a tap outside it or Escape closes it.
+  document.querySelectorAll('.pop').forEach(b => b.onclick = () => document.getElementById(b.dataset.pop).showModal());
+  document.querySelectorAll('dialog').forEach(d => {
+    d.querySelector('.shutter').onclick = () => d.close();
+    d.addEventListener('click', e => {
+      const box = d.getBoundingClientRect();
+      if (e.target === d && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) d.close();
+    });
+    const copy = d.querySelector('.copy'), label = copy.textContent, address = d.querySelector('p');
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(address.textContent); copy.textContent = 'Copied'; }
+      catch { getSelection().selectAllChildren(address); copy.textContent = 'Selected, now copy it'; }
+      setTimeout(() => { copy.textContent = label; }, 1800);
+    };
+  });
 
-  const films = document.querySelectorAll('.film video');
-  // The edit: [start second in the clip, seconds on screen, playback speed]. Edit to taste.
-  // Quick half-second cuts, then a longer slow or fast shot.
-  const cuts = [
-    [0,.5,1], [15,.5,1], [2,.5,1], [21,.5,1],
-    [6,3,.5],
-    [13,.5,1], [1,.5,1], [16,.5,1], [11,.5,1],
-    [3,2,1.8],
-    [19,2.5,.6]
-  ];
-  // All three panels cut at the same moment, each showing a different shot.
-  let shot = 0;
-  const cut = () => {
-    films.forEach((v, n) => {
-      const [from, , speed] = cuts[(shot + n * 4) % cuts.length];
-      v.currentTime = from;
-      v.playbackRate = speed;
-      v.play().catch(() => {});
-    });
-    // The first panel (the only one on phones) sets how long the shot lasts.
-    setTimeout(cut, cuts[shot++ % cuts.length][1] * 1000);
-  };
-  // Some phones and browsers (iPhone Low Power Mode, for one) block autoplay,
-  // so start the panels on the first tap, click or key press.
-  const wake = () => films.forEach(v => { v.muted = true; if (v.paused) v.play().catch(() => {}); });
-  ['touchend', 'click', 'keydown'].forEach(type => addEventListener(type, wake));
-  wake();
-  let waiting = films.length;
-  const ready = () => { if (!--waiting) cut(); };
-  // Computers get the cut-up clip above; phones (one panel) play the montage straight through.
-  if (matchMedia('(max-width: 760px)').matches) {
-    films.forEach((v, n) => {
-      v.src = 'media/montage.mp4';
-      v.addEventListener('loadedmetadata', () => { v.currentTime = n * v.duration / 3; }, {once: true});
-    });
-    wake();
-  } else {
-    films.forEach(v => v.readyState ? ready() : v.addEventListener('loadedmetadata', ready, {once: true}));
-  }
+  // The video. Every panel plays the clips of the montage in its own random order.
+  // The first panel (the only one on phones) always starts with the opening clip.
+  const montage = 'media/montage.mp4';
+  // The frame each clip starts on, in order (30 a second); the last number is the end. Update when the montage is re-cut.
+  const starts = [0, 57, 99, 135, 171, 241, 277, 313, 349, 385, 421, 478, 514, 619, 739, 775, 865, 901, 937, 973, 1108, 1150, 1210, 1246, 1351, 1405, 1474, 1570, 1615, 1651, 1687].map(f => f / 30);
+  // Clips from least to most recently shown. Picking from the older half means a clip can't come back soon,
+  // or show in two panels at once.
+  const order = starts.slice(2).map((_, i) => i + 1).sort(() => Math.random() - .5).concat(0);
+  const use = i => { order.splice(order.indexOf(i), 1); order.push(i); return i; };
+  const pick = () => use(order[Math.floor(Math.random() * order.length / 2)]);
+  // Every player except the opening one shares one full download, so jumping between clips is instant.
+  // It has its own address: asking for the same one twice at once can make the opening video fail to load.
+  let file;
+  const getFile = () => file ||= fetch(montage + '?whole').then(r => r.ok ? r.blob() : Promise.reject())
+    .then(b => URL.createObjectURL(b)).catch(() => montage);
+  const event = (v, type) => new Promise(done => v.addEventListener(type, done, {once: true}));
+  const seek = (v, i) => { const done = event(v, 'seeked'); v.currentTime = starts[i] + .01; return done; };
+
+  const panels = [...document.querySelectorAll('.panel')].map((el, n) => {
+    let [now, next] = el.querySelectorAll('video'), clip = 0, coming, ready = false, busy = false, begun = false;
+    const load = async (v, url) => {
+      if (v.getAttribute('src') === url) return;
+      const done = event(v, 'loadedmetadata');
+      v.src = url; v.load();
+      await done;
+    };
+    const cue = async () => {
+      ready = false;
+      coming = pick();
+      await load(next, await getFile());
+      await seek(next, coming);
+      ready = true;
+    };
+    const begin = async () => {
+      begun = busy = true;
+      now.autoplay = false; // or it would start by itself later, while waiting behind the other one
+      if (n) {
+        clip = pick();
+        await load(now, await getFile());
+        await seek(now, clip);
+        el.classList.add('live');
+      } else {
+        // If the opening video fails to load, start it again from the full download.
+        const first = now, retry = async () => {
+          if (first !== now || first.src.startsWith('blob:')) return;
+          await load(first, await getFile());
+          first.play().catch(() => {});
+        };
+        first.addEventListener('error', retry);
+        if (first.error) retry();
+      }
+      busy = false;
+      now.play().catch(() => {});
+      cue();
+    };
+    return {
+      shown: () => el.offsetWidth > 0,
+      play() {
+        if (!begun) return begin();
+        if (now.paused && !busy) now.play().catch(() => {});
+      },
+      // iPhones in Low Power Mode only play a video that a tap has started, so a tap starts the waiting one too.
+      unlock() {
+        if (!now.paused || busy || !ready) return;
+        ready = false;
+        const v = next, i = coming;
+        v.play().then(() => { v.pause(); return seek(v, i); }).catch(() => {}).then(() => { ready = true; });
+      },
+      pause() { now.pause(); },
+      step() {
+        if (busy || (now.paused && !now.ended) || now.currentTime < starts[clip + 1] - .045) return;
+        // Next clip not loaded yet: let the montage run on into the clip after this one.
+        const runOn = () => { if (clip < starts.length - 2) clip = use(clip + 1); };
+        if (!ready) return runOn();
+        busy = true;
+        now.pause();
+        next.play().then(() => {
+          now.classList.remove('on'); next.classList.add('on');
+          [now, next] = [next, now];
+          clip = coming;
+          cue();
+        }, () => { runOn(); now.play().catch(() => {}); }).then(() => { busy = false; });
+      }
+    };
+  });
+  const sync = () => panels.forEach(p => p.shown() ? p.play() : p.pause());
+  const tick = () => { panels.forEach(p => { if (p.shown()) p.step(); }); requestAnimationFrame(tick); };
+  sync();
+  tick();
+  matchMedia('(max-width: 760px)').addEventListener('change', sync);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+  // Some phones and browsers block autoplay, so start the panels on the first tap, click or key press.
+  ['touchend', 'click', 'keydown'].forEach(type => addEventListener(type, () => {
+    panels.forEach(p => { if (p.shown()) p.unlock(); });
+    sync();
+  }));
 </script>
 </body>
 </html>
