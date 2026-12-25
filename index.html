@@ -20,6 +20,7 @@
   header a,header button{pointer-events:auto}
   header::before{content:"";position:absolute;inset:0 0 -32px 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 25%,transparent)}
   .mark{font:700 clamp(40px,5vw,64px)/.9 var(--serif);letter-spacing:.01em}
+  .sub{display:none}
   nav{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:28px}
   .burger{background:none;border:0;color:#fff;width:28px;height:28px;cursor:pointer;margin-top:4px;position:relative}
   .burger span{position:absolute;left:0;right:0;height:2px;background:#fff}
@@ -63,7 +64,11 @@
   footer .last{margin-left:auto}
 
   @media (max-width:760px){
-    header{padding:18px}
+    /* Phones: solid black bar, with the page starting below it */
+    header{height:92px;padding:16px 18px 0;background:#000;text-shadow:none}
+    header::before{display:none}
+    .sub{display:block;position:absolute;left:19px;top:62px;font:700 11px/1 var(--sans);letter-spacing:.12em}
+    main{padding-top:92px}
     nav{display:none}
     .label{left:18px;bottom:18px}
     .film{grid-template-columns:1fr}
@@ -77,6 +82,7 @@
 
 <header>
   <a class="mark" href="#top">Glockwraith</a>
+  <span class="sub">asianfentanyl</span>
   <nav aria-label="Sections">
     <a href="#socials">Socials</a>
     <a href="#music">Music</a>
