@@ -121,7 +121,7 @@
   @media (max-width:760px){
     /* Phones: solid black bar, with the page starting below it */
     header{height:92px;padding:16px 18px 0;background:#000;text-shadow:none}
-    header::before{display:none}
+    header::before{inset:100% 0 auto;height:18px;background:linear-gradient(rgba(0,0,0,.75),transparent)}
     .sub{left:19px;top:62px;font-size:11px}
     main{padding-top:92px}
     nav{display:none}
