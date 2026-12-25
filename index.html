@@ -307,6 +307,7 @@
     return phone.matches ? [rows[i]] : rows[i];
   };
   let lanes = deal(); // one list of clip numbers per panel
+  let opened = phone.matches; // has the phone version opened with its first clip yet?
   const event = (v, type) => new Promise(done => v.addEventListener(type, done, {once: true}));
   const load = (v, clip) => {
     const done = Promise.race([event(v, 'canplay').then(() => true), event(v, 'error').then(() => false)]);
@@ -371,7 +372,8 @@
       restart() {
         if (!begun || !lanes[n]) return;
         lane = lanes[n];
-        hurry = lanes.length > 1; // the three panels change to their new set at once
+        // Three panels change to their new set at once. A phone page can be wide for a moment before it narrows: then its first clip plays now.
+        hurry = lanes.length > 1 || !opened;
         spot = hurry ? 0 : 1;
         if (!busy) cue();
       },
@@ -396,7 +398,7 @@
   const tick = () => { panels.forEach(p => { if (p.shown()) p.step(); }); setTimeout(tick, 12); };
   sync();
   tick();
-  phone.addEventListener('change', () => { lanes = deal(); panels.forEach(p => p.restart()); sync(); });
+  phone.addEventListener('change', () => { lanes = deal(); panels.forEach(p => p.restart()); opened ||= phone.matches; sync(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
   // Some phones and browsers block autoplay, so start the panels on the first tap, click or key press.
   ['touchend', 'click', 'keydown'].forEach(type => addEventListener(type, () => {
