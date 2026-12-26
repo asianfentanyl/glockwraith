@@ -79,7 +79,7 @@
   .film video.on{z-index:1}
   /* A clear sheet over the videos, so a right-click never lands on one */
   .film::after{content:"";position:absolute;inset:0;z-index:2}
-  .film .label{z-index:2;width:200px;height:auto;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 4px #000)}
+  .film .label{z-index:2;width:230px;height:auto;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 4px #000)}
 
   .links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:90px 28px 110px;
     background:linear-gradient(var(--low),var(--high))}
@@ -136,7 +136,7 @@
     #menu .bar{padding:16px 18px 12px}
     #menu ul{padding-left:18px;padding-right:18px}
     .label{left:18px;bottom:18px}
-    .film .label{width:min(128px,calc(50vw - 56px))}
+    .film .label{top:30px;bottom:auto;width:min(128px,calc(50vw - 56px))}
     /* The video stays put under the black bar while the links slide up over it */
     .film{grid-template-columns:1fr;position:sticky;top:var(--bar);z-index:0}
     #links{position:relative;z-index:1;min-height:calc(100vh - var(--bar));background:var(--high)}
