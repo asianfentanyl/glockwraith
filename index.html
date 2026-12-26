@@ -223,7 +223,7 @@
       // Phones always open with the first clip, so it starts loading straight away.
       if (matchMedia('(max-width: 760px)').matches) {
         const v = document.querySelector('.panel video');
-        v.autoplay = true; v.src = 'media/clips-v17/01-car-door-stare.mp4'; v.parentElement.classList.add('live');
+        v.autoplay = true; v.src = 'media/clips-v17/face/01-car-door-stare.mp4'; v.parentElement.classList.add('live');
       }
     </script>
     <div class="panel" aria-hidden="true"><video class="on" muted playsinline disablepictureinpicture disableremoteplayback></video><video muted playsinline disablepictureinpicture disableremoteplayback></video></div>
@@ -386,7 +386,7 @@
         now.addEventListener('error', skip, {once: true});
         if (now.error) skip();
       } else {
-        while (!await load(now, clip)) await wait();
+        while (!await load(now, clip)) { await wait(); clip = upcoming(); }
         el.classList.add('live');
       }
       label();
