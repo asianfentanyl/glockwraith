@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaz</title>
+<!-- The site is already dark: ask phone and browser dark-mode tools to leave its colours alone -->
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="apple-touch-icon" href="media/icon-phone.png">
 <meta name="claude:search" content="GLOCKWRAITH is a one-page link site in black and white. It has a chopped video edit, photos, and a sidebar menu with links to social and music pages. It looks like a minimal streetwear or fashion storefront.">
@@ -28,11 +31,11 @@
   .mark{font:700 clamp(40px,5vw,64px)/.9 var(--serif);letter-spacing:.01em}
   .sub{position:absolute;left:30px;top:calc(32px + .9*clamp(40px,5vw,64px));font:700 clamp(11px,1.15vw,16px)/1 var(--sans);letter-spacing:.12em}
   nav{grid-column:2;margin-top:6px;display:flex;gap:28px}
-  /* Menu and close buttons: solid white with black lines, so they stand out */
-  .burger,#menu .close{width:44px;height:44px;background:#fff;color:#000;border:0;padding:0;cursor:pointer}
-  .burger{position:relative;flex:none;grid-column:3;justify-self:end}
-  .burger span{position:absolute;left:10px;right:10px;height:3px;background:#000}
-  .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
+  /* Menu and close buttons: solid white with black lines. They are pictures, because dark-mode tools
+     recolour drawn buttons until they vanish but leave pictures alone. Same for the .fold arrows. */
+  .burger,#menu .close{width:44px;height:44px;background:none;border:0;padding:0;cursor:pointer}
+  .burger img,#menu .close img{display:block;pointer-events:none}
+  .burger{flex:none;grid-column:3;justify-self:end}
 
   /* The menu: a sidebar that slides in from the right. The videos keep playing, dimmed behind it.
      It matches the list on the page: headings, small rows, thin lines */
@@ -45,7 +48,6 @@
   @media (prefers-reduced-motion:reduce){#menu,#menu .box{transition:none}}
   #menu .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 28px 14px}
   #menu .mark{font-size:26px;line-height:1}
-  #menu .close{font:400 36px/44px var(--sans)}
   #menu ul{list-style:none;flex:1;min-height:0;padding:12px 28px 40px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
   #menu li{border-top:1px solid rgba(255,255,255,.18)}
   #menu li.head{border:0;font:700 30px/1 var(--serif);padding:24px 0 12px}
@@ -97,7 +99,7 @@
   #menu .head,.links h2{position:relative}
   .fold{position:absolute;inset:-6px 0 0;width:100%;background:none;border:0;cursor:pointer}
   #menu .head:not(:first-child) .fold{top:18px}
-  .fold::after{content:"";position:absolute;right:4px;top:19px;width:11px;height:11px;border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg)}
+  .fold::after{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Cpath fill='%23fff' d='M0 0h13v2H2v11H0z'/%3E%3C/svg%3E");position:absolute;right:4px;top:19px;width:13px;height:13px;line-height:0;transform:rotate(45deg)}
   .fold[aria-expanded="false"]::after{top:12px;transform:rotate(225deg)}
   .links .fold::after{top:calc(50% + 1px)}
   .links .fold[aria-expanded="false"]::after{top:calc(50% - 6px)}
@@ -163,12 +165,12 @@
     <a href="#music">Music</a>
     <a href="#crypto">Crypto</a>
   </nav>
-  <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button class="burger" aria-label="Open menu" aria-expanded="false"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill='%23fff' d='M0 0h44v44H0z'/%3E%3Cpath d='M10 12h24v3H10zM10 20h24v3H10zM10 28h24v3H10z'/%3E%3C/svg%3E" width="44" height="44" alt=""></button>
 </header>
 
 <div id="menu"><div class="box">
   <div class="bar"><a class="mark" href="#top">Glockwraith</a>
-  <button class="close" aria-label="Close menu">&#215;</button></div>
+  <button class="close" aria-label="Close menu"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill='%23fff' d='M0 0h44v44H0z'/%3E%3Cpath stroke='%23000' stroke-width='2.6' d='M14 14l16 16M30 14L14 30'/%3E%3C/svg%3E" width="44" height="44" alt=""></button></div>
   <ul>
     <li class="head">Socials<button class="fold" aria-label="Show or hide socials" aria-expanded="true"></button></li>
     <li class="group">Instagram</li>
