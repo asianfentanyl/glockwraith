@@ -6,7 +6,7 @@
 <title>GLOCKWRAITH</title>
 <meta name="claude:search" content="GLOCKWRAITH is a one-page link site in black and white. It has a chopped video edit, photos, and a sidebar menu with links to social and music pages. It looks like a minimal streetwear or fashion storefront.">
 <style>
-  :root{--bg:#1a1a1a;--fg:#fff;--low:#141414;--high:#2b2b2b;
+  :root{--bar:calc(58px + .9*clamp(40px,5vw,64px));--bg:#1a1a1a;--fg:#fff;--low:#141414;--high:#2b2b2b;
     --serif:"Bodoni MT Condensed","Bodoni 72","Didot","Bodoni MT","Playfair Display",Georgia,serif;
     --sans:"Helvetica Neue","Nimbus Sans Narrow","Arial Narrow",Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -16,16 +16,19 @@
   a{color:inherit;text-decoration:none}
   a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-  header{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;
-    padding:22px 28px;pointer-events:none;text-shadow:0 0 12px rgba(0,0,0,.45)}
+  /* Name, links, button: the links sit in the middle, and move over when the name needs the room.
+     A solid black bar that fades out just under it; the page starts below it. --bar is its height */
+  header{position:fixed;inset:0 0 auto 0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;column-gap:28px;align-items:start;
+    height:var(--bar);padding:22px 28px 0;pointer-events:none;background:#000}
   header a,header button{pointer-events:auto}
-  header::before{content:"";position:absolute;inset:0 0 -32px 0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,var(--bg) 25%,transparent)}
+  header::before{content:"";position:absolute;inset:100% 0 auto;height:36px;pointer-events:none;background:linear-gradient(#000,transparent)}
+  main{padding-top:var(--bar)}
   .mark{font:700 clamp(40px,5vw,64px)/.9 var(--serif);letter-spacing:.01em}
   .sub{position:absolute;left:30px;top:calc(32px + .9*clamp(40px,5vw,64px));font:700 clamp(11px,1.15vw,16px)/1 var(--sans);letter-spacing:.12em}
-  nav{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:flex;gap:28px}
+  nav{grid-column:2;margin-top:6px;display:flex;gap:28px}
   /* Menu and close buttons: solid white with black lines, so they stand out */
   .burger,#menu .close{width:44px;height:44px;background:#fff;color:#000;border:0;padding:0;cursor:pointer}
-  .burger{position:relative}
+  .burger{position:relative;flex:none;grid-column:3;justify-self:end}
   .burger span{position:absolute;left:10px;right:10px;height:3px;background:#000}
   .burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:28px}
 
@@ -54,13 +57,19 @@
   #menu li a *{pointer-events:none}
   #menu span.side{opacity:.55;text-transform:none;font-weight:400}
 
-  .pair{display:grid;grid-template-columns:1fr 1fr}
+  .pair{position:relative;display:grid;grid-template-columns:1fr 1fr}
+  /* Computers only: the arrow at the bottom of the first screen, down to the videos */
+  .down{position:absolute;left:50%;bottom:max(50px,calc(50vw + var(--bar) - 100vh + 16px));width:48px;height:48px;margin-left:-24px;
+    display:grid;place-items:center;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 5px #000)}
+  .down svg{display:block;width:30px;animation:nudge 2s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(6px)}}
+  @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
   .tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#000}
   .tile img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:transform .6s ease}
   .tile:hover img{transform:scale(1.025)}
   .label{position:absolute;left:28px;bottom:26px;text-shadow:0 0 10px rgba(0,0,0,.8)}
 
-  .film{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:repeat(3,1fr);background:#000;overflow:hidden}
+  .film{position:relative;scroll-margin-top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));display:grid;grid-template-columns:repeat(3,1fr);background:#000;overflow:hidden}
   /* Each panel holds two players: one on screen, one behind it waiting on the next clip */
   .panel{position:relative;z-index:0;min-height:0;opacity:0}
   .panel.live{opacity:1}
@@ -72,8 +81,8 @@
 
   .links{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:90px 28px 110px;
     background:linear-gradient(var(--low),var(--high))}
-  .links h2{font:700 clamp(30px,3.4vw,44px)/1 var(--serif);margin-bottom:22px;scroll-margin-top:110px}
-  .links section{scroll-margin-top:110px}
+  .links h2{font:700 clamp(30px,3.4vw,44px)/1 var(--serif);margin-bottom:22px;scroll-margin-top:calc(var(--bar) + 18px)}
+  .links section{scroll-margin-top:calc(var(--bar) + 18px)}
   .links a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
   .links a span{opacity:.55;text-transform:none;font-weight:400;text-align:right;overflow-wrap:anywhere}
   .links a:hover span{opacity:1}
@@ -111,25 +120,24 @@
   dialog .shutter{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;color:#000;border:0;padding:0;font:400 34px/44px var(--sans);cursor:pointer}
   dialog button:focus-visible{outline:2px solid #000;outline-offset:2px}
 
-  #links{scroll-margin-top:92px}
+  #links{scroll-margin-top:var(--bar)}
 
   footer{display:flex;gap:24px;padding:27px 28px 34px;margin-top:-1px;background:var(--high)}
   footer .mail{text-transform:none}
 
   @media (max-width:760px){
-    /* Phones: solid black bar, with the page starting below it */
-    header{height:92px;padding:16px 18px 0;background:#000;text-shadow:none}
-    header::before{inset:100% 0 auto;height:18px;background:linear-gradient(rgba(0,0,0,.75),transparent)}
+    :root{--bar:92px}
+    header{display:flex;justify-content:space-between;padding:16px 18px 0}
+    header::before{height:18px;background:linear-gradient(rgba(0,0,0,.75),transparent)}
     .sub{left:19px;top:62px;font-size:11px}
-    main{padding-top:92px}
-    nav{display:none}
+    nav,.down{display:none}
     #menu .bar{padding:16px 18px 12px}
     #menu ul{padding-left:18px;padding-right:18px}
     .label{left:18px;bottom:18px}
     .film .label{width:min(128px,calc(50vw - 56px))}
     /* The video stays put under the black bar while the links slide up over it */
-    .film{grid-template-columns:1fr;position:sticky;top:92px;z-index:0;height:calc(100vh - 92px);height:calc(100svh - 92px)}
-    #links{position:relative;z-index:1;min-height:calc(100vh - 92px);background:var(--high)}
+    .film{grid-template-columns:1fr;position:sticky;top:var(--bar);z-index:0}
+    #links{position:relative;z-index:1;min-height:calc(100vh - var(--bar));background:var(--high)}
     .panel~.panel{display:none}
     .links{grid-template-columns:1fr;gap:44px;padding:60px 18px 70px}
     footer{padding:23px 18px 30px;flex-wrap:wrap}
@@ -175,7 +183,6 @@
     <li><a href="https://open.spotify.com/user/nazmxhammed" target="_blank" rel="noopener">Spotify<span class="side"> personal</span></a></li>
     <li><a href="https://youtube.com/@glockwraith" target="_blank" rel="noopener">YouTube<span class="side"> @glockwraith</span></a></li>
     <li class="head">Crypto<button class="fold" aria-label="Show or hide crypto" aria-expanded="true"></button></li>
-    <li><a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia<span class="side"> jaz</span></a></li>
     <li><button class="pop" data-pop="sol" aria-haspopup="dialog">SOL wallet</button></li>
     <li><button class="pop" data-pop="btc" aria-haspopup="dialog">Bitcoin wallet</button></li>
   </ul>
@@ -191,9 +198,10 @@
       <img src="media/hands.jpg" alt="Ringed hands on a DJ controller">
       <span class="label">SoundCloud</span>
     </a>
+    <a class="down" href="#film" aria-label="Down to the videos"><svg aria-hidden="true" viewBox="0 0 30 18" fill="none" stroke="#fff" stroke-width="3"><path d="M2 2l13 13L28 2"/></svg></a>
   </div>
 
-  <div class="film">
+  <div class="film" id="film">
     <div class="panel"><video class="on" muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video><video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
     <script>
       // Phones always open with the first clip, so it starts loading straight away.
@@ -231,7 +239,6 @@
     </section>
     <section id="crypto">
       <h2>Crypto<button class="fold" aria-label="Show or hide crypto" aria-expanded="true"></button></h2>
-      <a href="https://www.remilia.net/~jaz" target="_blank" rel="noopener">Remilia <span>jaz</span></a>
       <button class="pop" data-pop="sol" aria-haspopup="dialog">SOL wallet</button>
       <button class="pop" data-pop="btc" aria-haspopup="dialog">Bitcoin wallet</button>
     </section>
@@ -278,6 +285,15 @@
   });
 
   const phone = matchMedia('(max-width: 760px)');
+  // Some phones draw the big name in a wider font. Only if it would run into the menu button, make it smaller.
+  const name = document.querySelector('header .mark');
+  const fit = () => {
+    name.style.fontSize = '';
+    const room = innerWidth - 36 - 44 - 12, wide = name.getBoundingClientRect().width;
+    if (phone.matches && wide > room) name.style.fontSize = Math.floor(40 * room / wide) + 'px';
+  };
+  fit();
+  addEventListener('resize', fit);
 
   // Pop-up windows: a row opens its window; the X, a tap outside it or Escape closes it.
   document.querySelectorAll('.pop').forEach(b => b.onclick = () => document.getElementById(b.dataset.pop).showModal());
