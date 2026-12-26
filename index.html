@@ -124,10 +124,21 @@
   dialog .shutter{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;color:#000;border:0;padding:0;font:400 34px/44px var(--sans);cursor:pointer}
   dialog button:focus-visible{outline:2px solid #000;outline-offset:2px}
 
+  /* The window the cat opens: only the card, with the X above its corner. It always fits on the screen. */
+  dialog.card{width:min(480px,calc(100vw - 36px),calc((100vh - 124px)*.84));max-height:none;padding:0;background:none;overflow:visible}
+  dialog.card img{margin:0}
+  dialog.card .shutter{right:-8px;top:-48px;color:#fff}
+  dialog.card button:focus-visible{outline-color:#fff}
+
   #links{scroll-margin-top:var(--bar)}
 
-  footer{display:flex;gap:24px;padding:27px 28px 34px;margin-top:-1px;background:var(--high)}
+  footer{position:relative;display:flex;gap:24px;padding:27px 28px 34px;margin-top:-1px;background:var(--high)}
   footer .mail{text-transform:none}
+  /* The cat in the corner */
+  .cat{position:absolute;right:24px;bottom:18px;width:52px;height:52px;padding:0;background:none;border:0;cursor:pointer;transition:transform .2s ease}
+  .cat img{display:block;width:100%;height:100%;object-fit:contain}
+  .cat:hover{transform:scale(1.12)}
+  .cat:focus-visible{outline:2px solid #fff;outline-offset:4px}
 
   @media (max-width:760px){
     :root{--bar:92px}
@@ -144,7 +155,8 @@
     #links{position:relative;z-index:1;min-height:calc(100vh - var(--bar));background:var(--high)}
     .panel~.panel{display:none}
     .links{grid-template-columns:1fr;gap:44px;padding:60px 18px 70px}
-    footer{padding:23px 18px 30px;flex-wrap:wrap}
+    footer{padding:23px 18px 30px;flex-direction:column;align-items:flex-start;gap:14px}
+    .cat{right:16px;bottom:calc(50% - 30px)}
   }
 
   /* MENU FONT. To switch back to the old font, delete from here down to END MENU FONT. */
@@ -251,6 +263,7 @@
 <footer>
   <span>Glockwraith © 2026</span>
   <a href="mailto:jazsoryu@outlook.com">Contact / <span class="mail">jazsoryu@outlook.com</span></a>
+  <button class="cat" data-pop="file" aria-label="Open the personnel file" aria-haspopup="dialog"><img src="media/cat.png" width="192" height="185" alt=""></button>
 </footer>
 </div></div>
 </main>
@@ -269,6 +282,11 @@
   <img src="media/btc-qr.png" width="656" height="656" alt="QR code for the Bitcoin wallet address">
   <p>bc1q96823g54ykzj98fg2x9x237sxkzj4kafjsexva</p>
   <button class="copy">Copy address</button>
+</dialog>
+
+<dialog id="file" class="card" aria-label="Personnel file">
+  <button class="shutter" aria-label="Close">&times;</button>
+  <img src="media/file.webp" width="960" height="1143" loading="lazy" alt="Personnel file. Name: Jaz Soryu. Company: Arasaka. Status: Director of Special Ops.">
 </dialog>
 
 <script src="media/clips-v17/playlist.js"></script>
@@ -299,15 +317,17 @@
   fit();
   addEventListener('resize', fit);
 
-  // Pop-up windows: a row opens its window; the X, a tap outside it or Escape closes it.
-  document.querySelectorAll('.pop').forEach(b => b.onclick = () => document.getElementById(b.dataset.pop).showModal());
+  // Pop-up windows: a row (or the cat) opens its window; the X, a tap outside it or Escape closes it.
+  document.querySelectorAll('[data-pop]').forEach(b => b.onclick = () => document.getElementById(b.dataset.pop).showModal());
   document.querySelectorAll('dialog').forEach(d => {
     d.querySelector('.shutter').onclick = () => d.close();
     d.addEventListener('click', e => {
       const box = d.getBoundingClientRect();
       if (e.target === d && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) d.close();
     });
-    const copy = d.querySelector('.copy'), label = copy.textContent, address = d.querySelector('p');
+    const copy = d.querySelector('.copy');
+    if (!copy) return; // the card has no address to copy
+    const label = copy.textContent, address = d.querySelector('p');
     copy.onclick = async () => {
       try { await navigator.clipboard.writeText(address.textContent); copy.textContent = 'Copied'; }
       catch { getSelection().selectAllChildren(address); copy.textContent = 'Selected, now copy it'; }
